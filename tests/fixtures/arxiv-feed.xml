@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>arXiv Query</title>
+  <entry>
+    <id>http://arxiv.org/abs/2406.12045v1</id>
+    <published>2024-06-17T17:39:24Z</published>
+    <title>tau-bench: A Benchmark for Tool-Agent-User
+      Interaction in Real-World Domains</title>
+    <summary>  A benchmark where a simulated user talks to an agent
+      that has tools and policy rules.  </summary>
+    <author><name>Shunyu Yao</name></author>
+    <author><name>Noah Shinn</name></author>
+    <link href="http://arxiv.org/abs/2406.12045v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2406.12045v1" rel="related" type="application/pdf"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.07982v1</id>
+    <published>2025-06-09T00:00:00Z</published>
+    <title>tau2-Bench</title>
+    <summary>Dual control.</summary>
+    <author><name>Victor Barres</name></author>
+    <link href="http://arxiv.org/abs/2506.07982v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2506.07982v1" rel="related" type="application/pdf"/>
+  </entry>
+</feed>

@@ -88,3 +88,21 @@ def test_monsoon_air_example_matches_form(step):
 @pytest.mark.parametrize("step", sorted(FORMS))
 def test_headings_are_unique(step):
     assert len(FORMS[step]) == len(set(FORMS[step]))
+
+
+TEMPLATES = sorted((ROOT / "templates").glob("*.md"))
+FILE_STEPS = {file: step for step, file in STEP_FILES.items()}
+
+
+@pytest.mark.parametrize("path", TEMPLATES, ids=lambda p: p.name)
+def test_template_is_a_step_file(path):
+    assert path.name in FILE_STEPS, f"templates/{path.name} isn't a step file in studio-core.js"
+    title, _ = headings(path)
+    assert title == STEP_TITLES[FILE_STEPS[path.name]]
+
+
+@pytest.mark.parametrize("path", TEMPLATES, ids=lambda p: p.name)
+def test_example_matches_template(path):
+    example = ROOT / "examples" / "monsoon-air" / path.name
+    assert example.exists(), f"missing examples/monsoon-air/{path.name}"
+    assert headings(example) == headings(path)

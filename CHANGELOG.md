@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Step 2, Research: the Paper finder (`/sa-papers`, with a small arXiv script that needs no key) and Framework picks (`/sa-frameworks recommend` and `update`), each with a template and a Monsoon Air example.
+- Library: Frameworks and playbooks, ten entries in one shape that the skill and the agent can read.
 - Step 1 and step 3 templates: Discovery checklist, Architecture choice and Decision records, each with a matching file in `templates/` and a filled-in Monsoon Air example in `examples/monsoon-air/`.
 - Every template has three tabs (Write, Readable view, Markdown for Claude) and a Download PDF button.
 - Library: Reference architectures overview and the RAG on OCI design, with a diagram.

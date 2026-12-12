@@ -6,6 +6,7 @@ status: draft
 # Discovery checklist
 
 Step 1 · Discover · runs in your browser · saves `1-discovery.md`
+{ .sa-stepline }
 
 ## Purpose
 

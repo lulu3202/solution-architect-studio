@@ -6,6 +6,7 @@ status: draft
 # Proposal and SOW
 
 Step 6 · Write up · runs in your browser · saves `6-proposal.md`
+{ .sa-stepline }
 
 ## Purpose
 

@@ -6,6 +6,7 @@ status: draft
 # Diagrams and pictures
 
 Step 3 · Design · runs in [C4 Lens](https://github.com/lulu3202/c4-lens) · saves `3-diagrams/`
+{ .sa-stepline }
 
 ## Purpose
 

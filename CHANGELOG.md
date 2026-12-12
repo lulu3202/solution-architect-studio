@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New look, matching the approved prototype: a cream sidebar with coloured group dots and a badge for where each tool runs, sunset orange with soft plum and teal tints, rounded cards and pill buttons, Inter and JetBrains Mono, and a home page with a hero, tool cards and six step tiles.
+- Removed the Claude Pro laptop setup page and the `/sa-diagrams` and `/sa-cost` skills from the public studio.
+
+## 0.1
+
 - Paper finder: when arXiv can't be reached, the script says so in one line instead of a long error, and the skill stops rather than filling in papers another way.
 - Checks: every Monsoon Air step file is loaded and saved again in a test, and must come back the same.
 - Library: Agents on OCI and Data pipeline on OCI reference architectures, each with a diagram, parts, flow, choices, risks and Oracle sources; a Worked example page that takes Monsoon Air through all six steps; Monsoon Air's `progress.md`.

@@ -6,6 +6,7 @@ status: draft
 # AI Cost Advisor
 
 Step 4 · Cost · runs on your laptop with the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor) · saves `4-cost.md`
+{ .sa-stepline }
 
 ## Purpose
 

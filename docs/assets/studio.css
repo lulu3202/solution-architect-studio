@@ -19,9 +19,9 @@
 .sa-client select {
   font: inherit;
   padding: 0.3em 0.5em;
-  border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 0.3rem;
-  background: var(--md-default-bg-color);
+  border: 1.5px solid #ece6e0;
+  border-radius: 999px;
+  background: #ffffff;
   color: var(--md-default-fg-color);
 }
 
@@ -60,13 +60,20 @@
   color: #1d7565;
 }
 
+form.sa-form {
+  padding: 0.4rem 1.2rem 1.2rem;
+  border: 1.5px solid #ece6e0;
+  border-radius: 1rem;
+}
+
 form.sa-form textarea,
 form.sa-form input[type="text"] {
   width: 100%;
+  box-sizing: border-box;
   font: inherit;
-  padding: 0.5em;
-  border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 0.3rem;
+  padding: 0.6em 0.8em;
+  border: 1.5px solid #ece6e0;
+  border-radius: 0.6rem;
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
 }
@@ -74,7 +81,13 @@ form.sa-form input[type="text"] {
 form.sa-form label {
   display: block;
   margin-top: 1rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+form.sa-form textarea:focus,
+form.sa-form input[type="text"]:focus {
+  border-color: #f58a3d;
+  outline: none;
 }
 
 form.sa-form .sa-hint {
@@ -87,32 +100,32 @@ form.sa-form .sa-hint {
 
 .sa-tabs {
   display: flex;
-  gap: 0.3rem;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
-  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
 }
 
 .sa-tab {
   font: inherit;
-  font-size: 0.75rem;
-  padding: 0.4em 0.9em;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.35em 1em;
+  border: 1.5px solid #262626;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #262626;
   cursor: pointer;
 }
 
 .sa-tab[aria-selected="true"] {
-  border-bottom-color: var(--md-accent-fg-color);
-  color: var(--md-default-fg-color);
-  font-weight: 600;
+  background: #262626;
+  color: #ffffff;
 }
 
 .sa-readable {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.4rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 1rem;
+  background: #fff6ef;
 }
 
 .sa-markdown {

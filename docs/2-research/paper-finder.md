@@ -6,6 +6,7 @@ status: draft
 # Paper finder
 
 Step 2 · Research · runs in your own Claude Code · saves `2-papers.md`
+{ .sa-stepline }
 
 ## Purpose
 

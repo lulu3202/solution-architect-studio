@@ -6,6 +6,7 @@ status: draft
 # Solution write-up
 
 Step 6 · Write up · runs in your own Claude Code, then a Claude Doc · saves `6-writeup.md`
+{ .sa-stepline }
 
 ## Purpose
 

@@ -1,0 +1,465 @@
+/*
+ * Solution Architect Studio: the look.
+ * Colours, type and shapes from the approved clickable prototype:
+ * a cream sidebar, sunset orange, soft plum and teal tints, rounded cards
+ * and pill buttons, Inter for text and JetBrains Mono for code.
+ */
+
+:root {
+  --sa-ink: #262626;
+  --sa-muted: #6f6a66;
+  --sa-line: #ece6e0;
+  --sa-cream: #fff6ef;
+  --sa-sun: #f58a3d;
+  --sa-orange: #c2410c;
+  --sa-orange-dark: #9a3412;
+  --sa-plum: #5b3a73;
+  --sa-plum-soft: #f3ebf3;
+  --sa-rose: #b37a87;
+  --sa-teal: #1d7565;
+  --sa-teal-soft: #ddf2ed;
+  --sa-blue: #3d5aa8;
+  --sa-blue-soft: #e3ecfa;
+  --sa-peach: #ffeee2;
+
+  --md-primary-fg-color: var(--sa-cream);
+  --md-primary-fg-color--light: var(--sa-cream);
+  --md-primary-fg-color--dark: var(--sa-orange);
+  --md-primary-bg-color: var(--sa-ink);
+  --md-primary-bg-color--light: var(--sa-muted);
+  --md-accent-fg-color: var(--sa-orange);
+  --md-accent-fg-color--transparent: rgba(194, 65, 12, 0.1);
+  --md-typeset-a-color: var(--sa-orange);
+  --md-default-fg-color: var(--sa-ink);
+  --md-typeset-color: var(--sa-ink);
+  --md-code-bg-color: var(--sa-cream);
+  --md-code-fg-color: var(--sa-ink);
+}
+
+/* Header: cream bar, bold two-tone name. */
+.md-header {
+  background: var(--sa-cream);
+  color: var(--sa-ink);
+  box-shadow: none;
+  border-bottom: 1.5px solid var(--sa-line);
+}
+
+.md-header__title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.md-header__button.md-logo img {
+  height: 1.8rem;
+  width: 1.8rem;
+}
+
+.md-search__form {
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.md-search__input::placeholder {
+  color: var(--sa-muted);
+}
+
+.md-source {
+  color: var(--sa-ink);
+}
+
+/* Left sidebar: a cream panel with coloured group dots. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    background: var(--sa-cream);
+    border-radius: 0 0 1.2rem 0;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background: var(--sa-cream);
+  }
+}
+
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sa-ink);
+  margin-top: 1rem;
+}
+
+.md-nav--primary .md-nav__item--section > .md-nav__link::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--sa-sun);
+}
+
+/* Start here, My work and Library get their own dot colours. */
+.md-nav--primary > .md-nav__list > .md-nav__item--section:nth-child(1) > .md-nav__link::before {
+  background: var(--sa-ink);
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item--section:nth-child(8) > .md-nav__link::before {
+  background: var(--sa-rose);
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item--section:nth-child(9) > .md-nav__link::before {
+  background: var(--sa-blue);
+}
+
+.md-nav--primary .md-nav__link {
+  border-radius: 0.6rem;
+  padding: 0.35rem 0.5rem;
+  color: var(--sa-ink);
+}
+
+.md-nav--primary a.md-nav__link:hover {
+  background: #ffffff;
+  color: var(--sa-ink);
+}
+
+.md-nav--primary .md-nav__link--active {
+  background: #ffffff;
+  font-weight: 700;
+  color: var(--sa-ink);
+}
+
+/* Where each tool runs: a small coloured badge beside its name (look.js adds it). */
+.md-nav--primary a.md-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.md-nav--primary .sa-where {
+  flex: none;
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-nav--primary .sa-where--browser { background: var(--sa-teal-soft); color: var(--sa-teal); }
+.md-nav--primary .sa-where--claude-code { background: var(--sa-plum-soft); color: var(--sa-plum); }
+.md-nav--primary .sa-where--c4-lens { background: var(--sa-blue-soft); color: var(--sa-blue); }
+.md-nav--primary .sa-where--laptop { background: var(--sa-peach); color: var(--sa-orange); }
+
+/* Headings and text. */
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sa-ink);
+  margin-bottom: 0.6em;
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+.md-typeset a {
+  color: var(--sa-orange);
+}
+
+.md-typeset a:hover {
+  color: var(--sa-orange-dark);
+}
+
+/* The "Step 1 · Discover · runs in … · saves …" line on each step page. */
+.md-typeset .sa-stepline {
+  display: inline-block;
+  margin-top: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--sa-cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--sa-orange);
+}
+
+/* Code: cream chips and a dark rounded block. */
+.md-typeset code {
+  border-radius: 0.4rem;
+  padding: 0.1em 0.4em;
+}
+
+.md-typeset pre > code {
+  background: var(--sa-ink);
+  color: #ffffff;
+  border-radius: 0.8rem;
+  padding: 1em 1.2em;
+}
+
+.md-typeset pre .md-clipboard {
+  color: #ffffff;
+}
+
+/* Tables: rounded, with a cream header row. */
+.md-typeset table:not([class]) {
+  border: 1.5px solid var(--sa-line);
+  border-radius: 1rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--sa-cream);
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1.5px solid var(--sa-line);
+}
+
+/* Notes and tips: soft tinted cards. */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 0;
+  border-radius: 1rem;
+  background: var(--sa-plum-soft);
+  box-shadow: none;
+  font-size: 0.75rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background: transparent !important;
+  font-weight: 700;
+}
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip {
+  background: var(--sa-teal-soft);
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  background: var(--sa-peach);
+}
+
+/* Pill buttons. */
+.md-typeset .md-button {
+  border: 1.5px solid var(--sa-ink);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--sa-ink);
+  font-weight: 700;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  border-color: var(--sa-sun);
+  background: var(--sa-cream);
+  color: var(--sa-ink);
+}
+
+.md-typeset .md-button--primary {
+  border-color: var(--sa-orange);
+  background: var(--sa-orange);
+  color: #ffffff;
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  border-color: var(--sa-orange-dark);
+  background: var(--sa-orange-dark);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sa-plum);
+  outline-offset: 2px;
+}
+
+/* Home page: the hero, the tool cards and the six step tiles. */
+.md-typeset .sa-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: var(--sa-plum-soft);
+  padding: 2rem 2rem 2.2rem;
+  margin-bottom: 1.6rem;
+}
+
+.md-typeset .sa-hero__art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  height: 100%;
+}
+
+.md-typeset .sa-hero__text {
+  position: relative;
+  max-width: 30rem;
+}
+
+.md-typeset .sa-eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sa-orange);
+}
+
+.md-typeset .sa-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.md-typeset .sa-hero p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.md-typeset .sa-hero .md-button {
+  margin: 0.4rem 0.4rem 0 0;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .sa-hero__art {
+    opacity: 0.35;
+    width: 100%;
+  }
+}
+
+.md-typeset .sa-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.6rem;
+}
+
+.md-typeset a.sa-card,
+.md-typeset .sa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem;
+  border: 1.5px solid var(--sa-line);
+  border-radius: 1rem;
+  background: #ffffff;
+  color: var(--sa-ink);
+  text-decoration: none;
+}
+
+.md-typeset a.sa-card:hover {
+  border-color: var(--sa-sun);
+  color: var(--sa-ink);
+}
+
+.md-typeset .sa-card__count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  font-weight: 800;
+}
+
+.md-typeset .sa-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.md-typeset .sa-card__text {
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--sa-muted);
+}
+
+.md-typeset .sa-card__badge {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.md-typeset .sa-tint--teal { background: var(--sa-teal-soft); color: var(--sa-teal); }
+.md-typeset .sa-tint--plum { background: var(--sa-plum-soft); color: var(--sa-plum); }
+.md-typeset .sa-tint--blue { background: var(--sa-blue-soft); color: var(--sa-blue); }
+.md-typeset .sa-tint--peach { background: var(--sa-peach); color: var(--sa-orange); }
+.md-typeset .sa-tint--cream { background: var(--sa-cream); color: var(--sa-ink); }
+
+.md-typeset .sa-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 1.6rem;
+}
+
+.md-typeset a.sa-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--sa-cream);
+  color: var(--sa-ink);
+  text-decoration: none;
+}
+
+.md-typeset a.sa-step:hover {
+  outline: 1.5px solid var(--sa-sun);
+  color: var(--sa-ink);
+}
+
+.md-typeset .sa-step__n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--sa-sun);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.md-typeset .sa-step__name {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.md-typeset .sa-step__tools {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--sa-muted);
+}
+
+.md-typeset .sa-step__file {
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  color: var(--sa-ink);
+}
+
+/* Footer. */
+.md-footer,
+.md-footer-meta {
+  background: var(--sa-ink);
+}

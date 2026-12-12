@@ -5,7 +5,8 @@ status: draft
 
 # AI Cost Advisor
 
-Step 4 · Cost · runs in Claude Code (`/sa-cost`) or on your laptop with the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor) · saves `4-cost.md`
+Step 4 · Cost · runs on your laptop with the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor) · saves `4-cost.md`
+{ .sa-stepline }
 
 ## Purpose
 
@@ -16,20 +17,6 @@ Find the cheapest model that can do the job and what it costs a month, with the 
 After the design, once you know the jobs the model does and the volumes from discovery. Run it again when the volumes or the model choice change.
 
 ## How to use it
-
-### With Claude Code, on your Claude Pro plan
-
-`/sa-cost` needs no key. Claude Code works out the workload, and the AI Cost Advisor's own price list and maths do the pricing, so you get the same numbers as the app. Clone the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor) and install the skill once, as [Run it with Claude Pro](../claude-pro.md) shows. Then:
-
-```text
-/sa-cost --client monsoon-air --advisor ~/ai-cost-advisor
-```
-
-1. It reads `1-discovery.md` and `3-architecture.md` and shows the workload it worked out, with where each number came from.
-2. Correct the workload. It prices nothing until you say it's right.
-3. It ranks every model that fits, cheapest first, and saves `4-cost.md` with the headings below.
-
-### With the AI Cost Advisor app
 
 The AI Cost Advisor is a separate app that runs on your laptop. It needs [uv](https://docs.astral.sh/uv/) and your own OpenAI API key.
 
@@ -75,7 +62,7 @@ Its prices are copied by hand into its `pricing.json`, with the date each was re
 
 `4-cost.md` in the client folder. The same headings are in [templates/4-cost.md](https://github.com/lulu3202/solution-architect-studio/blob/main/templates/4-cost.md).
 
-`/sa-cost` writes the file straight into the client folder. The Cost Advisor app has no command for that yet, so with the app you copy its answer into the form, then download or save the file from here.
+The Cost Advisor has no command that saves straight into the client folder yet, so you copy its answer into the form, then download or save the file from here.
 
 ## Monsoon Air example
 

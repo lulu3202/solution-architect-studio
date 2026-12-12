@@ -2,9 +2,8 @@
 
 ## Unreleased
 
-- Run it with Claude Pro: a page that sets up the whole studio on a laptop with a Claude Pro or Max plan and no API keys.
-- Step 3: `/sa-diagrams` draws the C4 System Context and Container diagrams in Mermaid from `3-architecture.md`, after you accept or reject each proposed part, and saves `3-diagrams/README.md`. No Vercel key.
-- Step 4: `/sa-cost` works out the workload in Claude Code and prices it with the AI Cost Advisor's own price list and maths (`rank_models.py`), then saves `4-cost.md`. No OpenAI key.
+- New look, matching the approved prototype: a cream sidebar with coloured group dots and a badge for where each tool runs, sunset orange with soft plum and teal tints, rounded cards and pill buttons, Inter and JetBrains Mono, and a home page with a hero, tool cards and six step tiles.
+- Removed the Claude Pro laptop setup page and the `/sa-diagrams` and `/sa-cost` skills from the public studio.
 
 ## 0.1
 

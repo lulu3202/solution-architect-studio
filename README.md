@@ -19,10 +19,8 @@ Each step uses one small tool and saves one numbered Markdown file into that cli
 
 - **Browser:** the templates. Nothing goes to a server and there's no account.
 - **Claude Code:** the skills, on your own account.
-- **Your laptop:** the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor) app, with your own OpenAI key in a local `.env`, or `/sa-cost` in Claude Code with no key.
-- **C4 Lens:** the [diagram app](https://github.com/lulu3202/c4-lens), or `/sa-diagrams` in Claude Code with no key.
-
-With a Claude Pro or Max plan, no step needs an API key. See [Run it with Claude Pro](https://lulu3202.github.io/solution-architect-studio/claude-pro/).
+- **Your laptop:** the [AI Cost Advisor](https://github.com/lulu3202/ai-cost-advisor), with your own OpenAI key in a local `.env`.
+- **C4 Lens:** the [diagram app](https://github.com/lulu3202/c4-lens).
 
 The website never holds or asks for a key.
 

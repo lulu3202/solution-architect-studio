@@ -7,15 +7,24 @@ copyright: MIT License
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
   features:
     - navigation.sections
+    - navigation.top
     - content.code.copy
 
 nav:
   - Start here:
       - Home: index.md
       - Where things run and save: where-things-run.md
-      - Run it with Claude Pro: claude-pro.md
   - 1 Discover:
       - Discovery checklist: 1-discover/discovery-checklist.md
   - 2 Research:
@@ -44,14 +53,18 @@ nav:
       - Frameworks and playbooks: library/frameworks.md
 
 extra_css:
+  - assets/look.css
   - assets/studio.css
 
 extra_javascript:
+  - assets/look.js
   - assets/studio-core.js
   - assets/studio.js
 
 markdown_extensions:
   - tables
+  - attr_list
+  - md_in_html
   - admonition
   - pymdownx.details
   - pymdownx.superfences:

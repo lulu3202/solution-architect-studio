@@ -6,6 +6,7 @@ status: draft
 # Architecture choice
 
 Step 3 · Design · runs in your browser · saves `3-architecture.md`
+{ .sa-stepline }
 
 ## Purpose
 

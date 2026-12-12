@@ -6,6 +6,7 @@ status: draft
 # 5-pillar trustworthy agent scorecard
 
 Step 5 · Review · runs in your own Claude Code · saves `5-scorecard.md`
+{ .sa-stepline }
 
 ## Purpose
 

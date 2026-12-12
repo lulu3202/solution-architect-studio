@@ -6,6 +6,7 @@ status: draft
 # Framework picks
 
 Step 2 · Research · runs in your own Claude Code · saves `2-frameworks.md`
+{ .sa-stepline }
 
 ## Purpose
 

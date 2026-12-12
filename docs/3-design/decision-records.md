@@ -6,6 +6,7 @@ status: draft
 # Decision records
 
 Step 3 · Design · runs in your browser · saves `3-decisions.md`
+{ .sa-stepline }
 
 ## Purpose
 

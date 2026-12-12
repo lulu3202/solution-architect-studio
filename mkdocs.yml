@@ -1,0 +1,22 @@
+site_name: Solution Architect Studio
+site_description: A free, open-source toolkit that walks a solution architect through one client engagement in six steps.
+site_url: https://lulu3202.github.io/solution-architect-studio/
+repo_url: https://github.com/lulu3202/solution-architect-studio
+repo_name: lulu3202/solution-architect-studio
+copyright: MIT License
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Start here:
+      - Home: index.md
+      - Where things run and save: where-things-run.md
+
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences

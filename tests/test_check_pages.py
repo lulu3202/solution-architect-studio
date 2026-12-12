@@ -103,3 +103,55 @@ def test_pages_outside_step_folders_skip_the_section_rule(tmp_path):
     page = tmp_path / "library" / "page.md"
     page.write_text("---\ntitle: X\nstatus: draft\n---\n# X\n", encoding="utf-8")
     assert check_docs(tmp_path) == []
+
+
+DESIGN_PAGE = """---
+title: A design
+status: draft
+---
+
+# A design
+
+## When to use it
+
+## The picture
+
+## The parts
+
+## How a request flows
+
+## Choices to make
+
+## Risks
+
+## Sources
+"""
+
+
+def design_folder(tmp_path: Path) -> Path:
+    folder = tmp_path / "library" / "reference-architectures"
+    folder.mkdir(parents=True)
+    return folder
+
+
+def test_design_page_with_sections_in_order_passes(tmp_path):
+    (design_folder(tmp_path) / "design.md").write_text(DESIGN_PAGE, encoding="utf-8")
+    assert check_docs(tmp_path) == []
+
+
+def test_design_page_flow_heading_can_name_what_flows(tmp_path):
+    page = DESIGN_PAGE.replace("How a request flows", "How data flows")
+    (design_folder(tmp_path) / "design.md").write_text(page, encoding="utf-8")
+    assert check_docs(tmp_path) == []
+
+
+def test_design_page_missing_a_section_fails(tmp_path):
+    page = DESIGN_PAGE.replace("## Risks\n", "")
+    (design_folder(tmp_path) / "design.md").write_text(page, encoding="utf-8")
+    assert len(check_docs(tmp_path)) == 1
+
+
+def test_design_index_skips_the_section_rule(tmp_path):
+    index = design_folder(tmp_path) / "index.md"
+    index.write_text("---\ntitle: X\nstatus: draft\n---\n# X\n", encoding="utf-8")
+    assert check_docs(tmp_path) == []

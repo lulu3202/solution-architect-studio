@@ -34,9 +34,12 @@ nav:
   - My work:
       - Saved work and progress: my-work/index.md
   - Library:
+      - Worked example · Monsoon Air: library/worked-example.md
       - Reference architectures:
           - Overview: library/reference-architectures/index.md
           - RAG on OCI: library/reference-architectures/rag-on-oci.md
+          - Agents on OCI: library/reference-architectures/agents-on-oci.md
+          - Data pipeline on OCI: library/reference-architectures/data-pipeline-on-oci.md
       - Frameworks and playbooks: library/frameworks.md
 
 extra_css:

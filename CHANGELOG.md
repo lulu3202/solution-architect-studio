@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Library: Agents on OCI and Data pipeline on OCI reference architectures, each with a diagram, parts, flow, choices, risks and Oracle sources; a Worked example page that takes Monsoon Air through all six steps; Monsoon Air's `progress.md`.
+- Checks: reference architecture pages must have the design sections in order, and the Monsoon Air example must have a file for every step.
 - Step 6, Write up: `/sa-writeup` compiles the step files into `6-writeup.md`, and `--proposal` drafts `6-proposal.md` without fees; a Proposal and SOW form and both templates, with Monsoon Air's write-up and proposal.
 - Step 3, Diagrams and pictures: how to draw the C4 diagrams with C4 Lens and save them in `3-diagrams/`, with Monsoon Air's two diagrams.
 - Step 4, AI Cost Advisor: how to run it on your laptop, a `4-cost.md` form and template, and a Monsoon Air example worked out with the Cost Advisor's own cost maths.

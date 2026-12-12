@@ -48,4 +48,4 @@ Monsoon Air records four decisions: use the managed agent service on OCI, book o
 
 ## Next step
 
-Step 4, Cost: estimate what the design costs to run with the AI Cost Advisor. That page comes in a later update.
+Step 4, Cost: estimate what the design costs to run with the [AI Cost Advisor](../4-cost/cost-advisor.md).

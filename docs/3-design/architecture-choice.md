@@ -59,4 +59,4 @@ Monsoon Air's agent has to act, not only answer questions, so the design starts 
 
 ## Next step
 
-Draw the design with C4 Lens (that page comes in a later update), then record the choices in [Decision records](decision-records.md).
+Draw the design with [C4 Lens](diagrams.md), then record the choices in [Decision records](decision-records.md).

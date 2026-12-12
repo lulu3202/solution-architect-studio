@@ -1,0 +1,72 @@
+.sa-toolbar,
+.sa-client {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.sa-toolbar .md-button,
+.sa-client .md-button,
+.sa-actions .md-button {
+  font-size: 0.7rem;
+  padding: 0.35em 1em;
+  margin: 0;
+}
+
+.sa-client input,
+.sa-client select {
+  font: inherit;
+  padding: 0.3em 0.5em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.sa-saved,
+.sa-note {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+}
+
+.sa-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.sa-chip {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.sa-chip--todo {
+  background: #ece6e0;
+  color: #6f6a66;
+}
+
+.sa-chip--draft {
+  background: #ffeee2;
+  color: #c2410c;
+}
+
+.sa-chip--done {
+  background: #ddf2ed;
+  color: #1d7565;
+}
+
+form.sa-form textarea,
+form.sa-form input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 0.5em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}

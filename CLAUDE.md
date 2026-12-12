@@ -34,6 +34,12 @@ Every client folder also has `progress.md`, which marks each step `Not started`,
 - `examples/monsoon-air/` is the seeded example, a made-up airline. Every file in a client folder is filled in there.
 - The AI Cost Advisor, the scorecard and C4 Lens live in their own repos. Link to them; never copy their code here.
 
+## Browser saving
+
+- `docs/assets/studio-core.js` holds the steps list, the file shape, `progress.md` and the zip writer. Keep the steps list in step with the table above; a test checks it.
+- `docs/assets/studio.js` saves templates in the browser (localStorage key `sa-studio:v1`, one entry per client) and draws the Saved work and progress page.
+- A template is a `<form class="sa-form" data-step="<step id>">` whose fields carry `data-heading="<heading>"`. Each heading becomes a `## <heading>` section in the step's file, in form order, so the browser form and the repo template file always share the same headings.
+
 ## Page shape
 
 - Every page starts with front matter that has `title` and `status` (`draft`, `tried` or `stable`). `scripts/check_pages.py` enforces this in CI.
@@ -50,6 +56,7 @@ Every client folder also has `progress.md`, which marks each step `Not started`,
 ```bash
 uv run ruff check .
 uv run pytest
+node --test "tests/js/*.test.mjs"
 uv run python scripts/check_pages.py
 uv run zensical build --clean
 ```

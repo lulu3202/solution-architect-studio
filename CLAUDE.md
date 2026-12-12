@@ -43,7 +43,9 @@ Every client folder also has `progress.md`, which marks each step `Not started`,
 
 ## Templates and examples
 
-- `templates/<file>` and `examples/monsoon-air/<file>` use exactly the headings of the browser form, in the same order. `tests/test_templates.py` checks this for every form.
+- `templates/<file>` and `examples/monsoon-air/<file>` use exactly the headings of the browser form, in the same order. Steps without a form (skills and other tools) still have a template, and their example matches it. `tests/test_templates.py` checks both.
+- A skill writes its file with exactly the headings of its template, and sets its row in `progress.md` to `Draft`.
+- Every entry in `docs/library/frameworks.md` has From, Kind, Covers, Use it for and Link. `tests/test_frameworks_library.py` checks this.
 - Hints in a template file go in HTML comments (`<!-- ... -->`). They are dropped when a file is loaded or shown.
 - Diagrams in pages use Mermaid fences (```` ```mermaid ````).
 

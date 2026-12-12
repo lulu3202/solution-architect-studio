@@ -17,6 +17,9 @@ nav:
       - Where things run and save: where-things-run.md
   - 1 Discover:
       - Discovery checklist: 1-discover/discovery-checklist.md
+  - 2 Research:
+      - Paper finder: 2-research/paper-finder.md
+      - Framework picks: 2-research/framework-picks.md
   - 3 Design:
       - Architecture choice: 3-design/architecture-choice.md
       - Decision records: 3-design/decision-records.md
@@ -26,6 +29,7 @@ nav:
       - Reference architectures:
           - Overview: library/reference-architectures/index.md
           - RAG on OCI: library/reference-architectures/rag-on-oci.md
+      - Frameworks and playbooks: library/frameworks.md
 
 extra_css:
   - assets/studio.css

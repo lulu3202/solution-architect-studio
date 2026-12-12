@@ -62,4 +62,4 @@ Monsoon Air, a made-up airline, wants every passenger on a cancelled flight to g
 
 ## Next step
 
-Step 2, Research: find recent papers and the frameworks that fit. Those pages come in a later update. Until then, go on to [Architecture choice](../3-design/architecture-choice.md).
+Step 2, Research: find recent papers with the [Paper finder](../2-research/paper-finder.md), then choose frameworks with [Framework picks](../2-research/framework-picks.md).

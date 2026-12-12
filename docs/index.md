@@ -31,7 +31,7 @@ See [Where things run and save](where-things-run.md) for the details.
 
 ## One folder per client
 
-Every client gets one folder with the same files. `progress.md` marks each step **Not started**, **Draft** or **Reviewed by you**.
+Every client gets one folder with the same files. `progress.md` marks each step **Not started**, **Draft** or **Reviewed by you**. The [worked example](library/worked-example.md) takes Monsoon Air, a made-up airline, through every step.
 
 ```text
 monsoon-air/

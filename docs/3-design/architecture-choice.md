@@ -55,7 +55,7 @@ The form saves as you type, in this browser only. Use the tabs to read it format
 
 ## Monsoon Air example
 
-Monsoon Air's agent has to act, not only answer questions, so the design starts from Agents on OCI and reuses the [RAG on OCI](../library/reference-architectures/rag-on-oci.md) pattern for the fare rules. Passengers tap Accept before any booking, and vouchers over ₹5,000 wait for a duty manager. Read the whole file: [examples/monsoon-air/3-architecture.md](https://github.com/lulu3202/solution-architect-studio/blob/main/examples/monsoon-air/3-architecture.md).
+Monsoon Air's agent has to act, not only answer questions, so the design starts from [Agents on OCI](../library/reference-architectures/agents-on-oci.md) and reuses the [RAG on OCI](../library/reference-architectures/rag-on-oci.md) pattern for the fare rules. Passengers tap Accept before any booking, and vouchers over ₹5,000 wait for a duty manager. Read the whole file: [examples/monsoon-air/3-architecture.md](https://github.com/lulu3202/solution-architect-studio/blob/main/examples/monsoon-air/3-architecture.md).
 
 ## Next step
 

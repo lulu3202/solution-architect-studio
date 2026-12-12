@@ -2,6 +2,7 @@
 
 - Every page starts with front matter that has a title and a status.
 - Every step page (docs/1-discover/ to docs/6-write-up/) has the step sections, in order.
+- Every reference architecture page has the design sections, in order.
 
 Run: uv run python scripts/check_pages.py
 Exits with 1 and lists the problems if any page breaks the rule.
@@ -24,6 +25,17 @@ STEP_SECTIONS = (
     "Next step",
 )
 STEP_FOLDER = re.compile(r"^[1-6]-")
+DESIGN_SECTIONS = (
+    "When to use it",
+    "The picture",
+    "The parts",
+    "How ... flows",
+    "Choices to make",
+    "Risks",
+    "Sources",
+)
+DESIGN_FOLDER = Path("library", "reference-architectures")
+FLOW_HEADING = re.compile(r"^How .+ flows?$")
 
 
 def read_front_matter(text: str) -> dict[str, str] | None:
@@ -73,6 +85,24 @@ def check_step_page(path: Path) -> list[str]:
     return []
 
 
+def check_design_page(path: Path) -> list[str]:
+    """Return problems when a reference architecture page doesn't have the design sections."""
+    found = []
+    for heading in section_headings(path.read_text(encoding="utf-8")):
+        if FLOW_HEADING.match(heading):
+            found.append("How ... flows")
+        elif heading in DESIGN_SECTIONS:
+            found.append(heading)
+    if found != list(DESIGN_SECTIONS):
+        return [f"{path}: design sections should be {', '.join(DESIGN_SECTIONS)} in that order"]
+    return []
+
+
+def is_design_page(path: Path, docs: Path) -> bool:
+    rel = path.relative_to(docs)
+    return rel.parent == DESIGN_FOLDER and rel.name != "index.md"
+
+
 def is_step_page(path: Path, docs: Path) -> bool:
     parts = path.relative_to(docs).parts
     return len(parts) > 1 and bool(STEP_FOLDER.match(parts[0]))
@@ -84,6 +114,8 @@ def check_docs(docs: Path) -> list[str]:
         problems.extend(check_page(path))
         if is_step_page(path, docs):
             problems.extend(check_step_page(path))
+        if is_design_page(path, docs):
+            problems.extend(check_design_page(path))
     return problems
 
 
@@ -96,6 +128,7 @@ def main() -> int:
         return 1
     print(f"All pages in {docs.name}/ have a title and a status.")
     print("Step pages have their sections in order.")
+    print("Reference architecture pages have their sections in order.")
     return 0
 
 

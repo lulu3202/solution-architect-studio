@@ -1,4 +1,7 @@
-"""Check that every page in docs/ starts with front matter that has a title and a status.
+"""Check the pages in docs/.
+
+- Every page starts with front matter that has a title and a status.
+- Every step page (docs/1-discover/ to docs/6-write-up/) has the step sections, in order.
 
 Run: uv run python scripts/check_pages.py
 Exits with 1 and lists the problems if any page breaks the rule.
@@ -6,11 +9,21 @@ Exits with 1 and lists the problems if any page breaks the rule.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 STATUSES = {"draft", "tried", "stable"}
 REQUIRED = ("title", "status")
+STEP_SECTIONS = (
+    "Purpose",
+    "When to use it",
+    "How to use it",
+    "What it saves",
+    "Monsoon Air example",
+    "Next step",
+)
+STEP_FOLDER = re.compile(r"^[1-6]-")
 
 
 def read_front_matter(text: str) -> dict[str, str] | None:
@@ -40,10 +53,37 @@ def check_page(path: Path) -> list[str]:
     return problems
 
 
+def section_headings(text: str) -> list[str]:
+    """Return the ## headings of a page, skipping fenced code."""
+    found: list[str] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_fence = not in_fence
+        elif not in_fence and line.startswith("## "):
+            found.append(line[3:].strip())
+    return found
+
+
+def check_step_page(path: Path) -> list[str]:
+    """Return problems when a step page doesn't have the step sections in order."""
+    found = [h for h in section_headings(path.read_text(encoding="utf-8")) if h in STEP_SECTIONS]
+    if found != list(STEP_SECTIONS):
+        return [f"{path}: step sections should be {', '.join(STEP_SECTIONS)} in that order"]
+    return []
+
+
+def is_step_page(path: Path, docs: Path) -> bool:
+    parts = path.relative_to(docs).parts
+    return len(parts) > 1 and bool(STEP_FOLDER.match(parts[0]))
+
+
 def check_docs(docs: Path) -> list[str]:
     problems: list[str] = []
     for path in sorted(docs.rglob("*.md")):
         problems.extend(check_page(path))
+        if is_step_page(path, docs):
+            problems.extend(check_step_page(path))
     return problems
 
 
@@ -55,6 +95,7 @@ def main() -> int:
     if problems:
         return 1
     print(f"All pages in {docs.name}/ have a title and a status.")
+    print("Step pages have their sections in order.")
     return 0
 
 

@@ -97,3 +97,38 @@ test("zip has a header per file and a valid end record", () => {
   assert.ok(text.includes("a/1-discovery.md"));
   assert.ok(text.includes("# 1 · Discovery checklist"));
 });
+
+test("parseMarkdown drops template hints", () => {
+  const md = "# 1 · Discovery checklist\n\n## Business problem\n\n<!-- The problem in their words. -->\n\nQueues at the desk.\n";
+  assert.deepEqual(core.parseMarkdown(md).sections, [{ heading: "Business problem", text: "Queues at the desk." }]);
+});
+
+test("renderMarkdown draws headings, lists, tables and inline marks", () => {
+  const html = core.renderMarkdown(
+    "# Title\n\n## Part\n\nA **bold** and *soft* line with `code`.\n\n- one\n- two\n\n1. first\n2. second\n\n| A | B |\n|---|---|\n| 1 | 2 |\n"
+  );
+  assert.match(html, /<h1>Title<\/h1>/);
+  assert.match(html, /<h2>Part<\/h2>/);
+  assert.match(html, /<strong>bold<\/strong>/);
+  assert.match(html, /<em>soft<\/em>/);
+  assert.match(html, /<code>code<\/code>/);
+  assert.match(html, /<ul><li>one<\/li><li>two<\/li><\/ul>/);
+  assert.match(html, /<ol><li>first<\/li><li>second<\/li><\/ol>/);
+  assert.match(html, /<table><thead><tr><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>2<\/td><\/tr><\/tbody><\/table>/);
+});
+
+test("renderMarkdown never lets typed HTML run", () => {
+  const html = core.renderMarkdown('<script>alert(1)</script>\n\n[bad](javascript:alert(1)) <img src=x onerror="y">');
+  assert.ok(!html.includes("<script"));
+  assert.ok(!html.includes("<img"));
+  assert.ok(!html.includes('href="javascript'));
+  assert.match(html, /&lt;script&gt;/);
+});
+
+test("renderMarkdown links only https and http addresses", () => {
+  assert.match(core.renderMarkdown("[Docs](https://example.com/a)"), /<a href="https:\/\/example.com\/a">Docs<\/a>/);
+});
+
+test("renderMarkdown hides template hints", () => {
+  assert.equal(core.renderMarkdown("## Part\n\n<!-- hint -->\n\nText"), "<h2>Part</h2>\n<p>Text</p>");
+});

@@ -70,3 +70,67 @@ form.sa-form input[type="text"] {
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
 }
+
+form.sa-form label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+form.sa-form .sa-hint {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 0.3rem;
+}
+
+.sa-tabs {
+  display: flex;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  margin-bottom: 0.5rem;
+}
+
+.sa-tab {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.4em 0.9em;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+
+.sa-tab[aria-selected="true"] {
+  border-bottom-color: var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.sa-readable {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+}
+
+.sa-markdown {
+  white-space: pre-wrap;
+}
+
+.sa-print {
+  display: none;
+}
+
+@media print {
+  html.sa-printing body > *:not(.sa-print) {
+    display: none !important;
+  }
+
+  html.sa-printing .sa-print {
+    display: block;
+    border: none;
+    font-size: 11pt;
+  }
+}

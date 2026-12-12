@@ -24,8 +24,9 @@ No, not for the website. It never holds or asks for a key.
 
 - **Templates** run in your browser.
 - **Skills** run in your own Claude Code.
-- **The AI Cost Advisor** runs on your laptop, with your own OpenAI key in a local `.env` file.
-- **C4 Lens** runs online or on your laptop, with your own Vercel AI Gateway key.
+- **Diagrams and costs** run in Claude Code too, with `/sa-diagrams` and `/sa-cost`. Or use the C4 Lens and AI Cost Advisor apps with your own Vercel or OpenAI key.
+
+With a Claude Pro or Max plan, no step needs a key. See [Run it with Claude Pro](claude-pro.md).
 
 See [Where things run and save](where-things-run.md) for the details.
 

@@ -15,6 +15,7 @@ nav:
   - Start here:
       - Home: index.md
       - Where things run and save: where-things-run.md
+      - Run it with Claude Pro: claude-pro.md
   - 1 Discover:
       - Discovery checklist: 1-discover/discovery-checklist.md
   - 2 Research:

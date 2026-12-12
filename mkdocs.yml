@@ -22,7 +22,12 @@ nav:
       - Framework picks: 2-research/framework-picks.md
   - 3 Design:
       - Architecture choice: 3-design/architecture-choice.md
+      - Diagrams and pictures: 3-design/diagrams.md
       - Decision records: 3-design/decision-records.md
+  - 4 Cost:
+      - AI Cost Advisor: 4-cost/cost-advisor.md
+  - 5 Review:
+      - 5-pillar trustworthy agent scorecard: 5-review/scorecard.md
   - My work:
       - Saved work and progress: my-work/index.md
   - Library:

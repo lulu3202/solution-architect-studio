@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Step 3, Diagrams and pictures: how to draw the C4 diagrams with C4 Lens and save them in `3-diagrams/`, with Monsoon Air's two diagrams.
+- Step 4, AI Cost Advisor: how to run it on your laptop, a `4-cost.md` form and template, and a Monsoon Air example worked out with the Cost Advisor's own cost maths.
+- Step 5, Review: a design plan check before code (`/sa-review`) using the scorecard's 25 decisions, then `/agent-scorecard` on the built agent; a `5-scorecard.md` form, template and Monsoon Air example.
 - Step 2, Research: the Paper finder (`/sa-papers`, with a small arXiv script that needs no key) and Framework picks (`/sa-frameworks recommend` and `update`), each with a template and a Monsoon Air example.
 - Library: Frameworks and playbooks, ten entries in one shape that the skill and the agent can read.
 - Step 1 and step 3 templates: Discovery checklist, Architecture choice and Decision records, each with a matching file in `templates/` and a filled-in Monsoon Air example in `examples/monsoon-air/`.

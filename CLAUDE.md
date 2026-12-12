@@ -20,7 +20,7 @@ Rules for Claude Code in this repo. Read the build rules first. They come before
 | 3 Design | Diagrams and pictures (C4 Lens) | `3-diagrams/` |
 | 3 Design | Decision records | `3-decisions.md` |
 | 4 Cost | AI Cost Advisor | `4-cost.md` |
-| 5 Review | 5-pillar trustworthy agent scorecard (`/agent-scorecard`) | `5-scorecard.md` |
+| 5 Review | 5-pillar trustworthy agent scorecard: design plan (`/sa-review`), then code review (`/agent-scorecard`) | `5-scorecard.md` |
 | 6 Write up | Solution write-up (`/sa-writeup`) | `6-writeup.md` |
 | 6 Write up | Proposal and SOW | `6-proposal.md` |
 
@@ -30,9 +30,11 @@ Every client folder also has `progress.md`, which marks each step `Not started`,
 
 - `docs/` is the website. Step pages go in `docs/1-discover/` to `docs/6-write-up/`; reading material goes in `docs/library/`.
 - `templates/` holds one Markdown file per template, with the same headings as its browser form.
-- `skills/` holds the studio's own Claude Code skills: `sa-papers`, `sa-frameworks`, `sa-writeup`.
+- `skills/` holds the studio's own Claude Code skills: `sa-papers`, `sa-frameworks`, `sa-review`, `sa-writeup`.
 - `examples/monsoon-air/` is the seeded example, a made-up airline. Every file in a client folder is filled in there.
 - The AI Cost Advisor, the scorecard and C4 Lens live in their own repos. Link to them; never copy their code here.
+- C4 Lens and the Cost Advisor have no command that saves into a client folder yet. Their step pages say how to download or copy the result.
+- `5-scorecard.md` uses the scorecard's 25 short names, in order D1 to O5. A design plan marks each Planned, Not planned or N/A and never gives a score. `tests/test_scorecard_plan.py` checks the names.
 
 ## Browser saving
 

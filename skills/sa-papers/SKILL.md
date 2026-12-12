@@ -25,6 +25,7 @@ Step 2 · Research · Paper finder. Saves `2-papers.md` in the client folder.
    ```
 
    If the topic has more than four words, keep the four that matter most. If fewer than three papers come back, drop a word and run it once more.
+   If it says it couldn't reach arXiv, tell the user and stop. Don't fill in papers another way.
 2. Read the title and summary of every paper returned. Keep five to eight that bear on the client's design. Prefer recent papers, but keep an older one if it's the standard work on the topic.
 3. Write `2-papers.md` with exactly the headings in `templates/2-papers.md`, in the same order:
    - **Topic:** one line.

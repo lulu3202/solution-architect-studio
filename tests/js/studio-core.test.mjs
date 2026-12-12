@@ -132,3 +132,14 @@ test("renderMarkdown links only https and http addresses", () => {
 test("renderMarkdown hides template hints", () => {
   assert.equal(core.renderMarkdown("## Part\n\n<!-- hint -->\n\nText"), "<h2>Part</h2>\n<p>Text</p>");
 });
+
+test("every Monsoon Air step file survives loading and saving again", () => {
+  const folder = join(root, "examples", "monsoon-air");
+  const plain = (text) => text.replace(/<!--[\s\S]*?-->\n*/g, "").replace(/\s+/g, " ").trim();
+  for (const step of core.STEPS) {
+    if (step.file.endsWith("/")) continue;
+    const text = readFileSync(join(folder, step.file), "utf8");
+    const again = core.toMarkdown(step, core.parseMarkdown(text).sections);
+    assert.equal(plain(again), plain(text), step.file);
+  }
+});

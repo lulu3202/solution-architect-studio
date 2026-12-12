@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Paper finder: when arXiv can't be reached, the script says so in one line instead of a long error, and the skill stops rather than filling in papers another way.
+- Checks: every Monsoon Air step file is loaded and saved again in a test, and must come back the same.
 - Library: Agents on OCI and Data pipeline on OCI reference architectures, each with a diagram, parts, flow, choices, risks and Oracle sources; a Worked example page that takes Monsoon Air through all six steps; Monsoon Air's `progress.md`.
 - Checks: reference architecture pages must have the design sections in order, and the Monsoon Air example must have a file for every step.
 - Step 6, Write up: `/sa-writeup` compiles the step files into `6-writeup.md`, and `--proposal` drafts `6-proposal.md` without fees; a Proposal and SOW form and both templates, with Monsoon Air's write-up and proposal.

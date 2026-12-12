@@ -14,6 +14,7 @@ import argparse
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -102,9 +103,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     query = build_query(args.topic, args.category)
-    newest = parse_feed(fetch(build_url(query, "submittedDate", args.max)))
-    time.sleep(DELAY_SECONDS)
-    relevant = parse_feed(fetch(build_url(query, "relevance", args.max)))
+    try:
+        newest = parse_feed(fetch(build_url(query, "submittedDate", args.max)))
+        time.sleep(DELAY_SECONDS)
+        relevant = parse_feed(fetch(build_url(query, "relevance", args.max)))
+    except (urllib.error.URLError, OSError) as error:
+        reason = getattr(error, "reason", error)
+        print(f"Couldn't reach arXiv ({reason}). Check your internet connection.", file=sys.stderr)
+        return 2
     json.dump(merge(newest, relevant), sys.stdout, indent=2, ensure_ascii=False)
     print()
     return 0

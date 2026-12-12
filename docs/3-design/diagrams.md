@@ -5,7 +5,7 @@ status: draft
 
 # Diagrams and pictures
 
-Step 3 · Design · runs in Claude Code (`/sa-diagrams`) or [C4 Lens](https://github.com/lulu3202/c4-lens) · saves `3-diagrams/`
+Step 3 · Design · runs in [C4 Lens](https://github.com/lulu3202/c4-lens) · saves `3-diagrams/`
 
 ## Purpose
 
@@ -16,20 +16,6 @@ Turn the design into two C4 diagrams that a client can follow: a System Context 
 After the [architecture choice](architecture-choice.md), once the components and data flow are written down. Draw again when a decision record changes the design.
 
 ## How to use it
-
-### With Claude Code, on your Claude Pro plan
-
-`/sa-diagrams` needs no key. Install the skill once, as [Run it with Claude Pro](../claude-pro.md) shows, then open Claude Code in the folder that holds your client folders:
-
-```text
-/sa-diagrams --client monsoon-air
-```
-
-1. It reads `3-architecture.md` and lists every person, system and container, marked **Stated** (the file names it) or **Proposed** (its own idea).
-2. Accept or reject each proposal and correct anything wrong.
-3. It draws a System Context and a Container diagram in Mermaid and saves them to `3-diagrams/README.md`. GitHub and this site show them as pictures.
-
-### With the C4 Lens app
 
 C4 Lens is a separate app. It needs a [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) key to propose a model, and Graphviz to draw it.
 
@@ -56,7 +42,7 @@ Your key stays in your own `.env` file. The Studio website never sees it.
 
 ## What it saves
 
-A `3-diagrams/` folder in the client folder. `/sa-diagrams` saves `README.md` with both diagrams in Mermaid. C4 Lens downloads three files:
+A `3-diagrams/` folder in the client folder, with the three files C4 Lens downloads:
 
 | File | What it is |
 |---|---|
@@ -64,7 +50,7 @@ A `3-diagrams/` folder in the client folder. `/sa-diagrams` saves `README.md` wi
 | `c4-container.png` | The Container diagram |
 | `c4-model.json` | The approved model, which C4 Lens and the agent can read back |
 
-C4 Lens has no command that saves straight into the client folder yet, so you download its files yourself. `3-diagrams/` is the one step that is a folder of pictures, not a Markdown file.
+C4 Lens has no command that saves straight into the client folder yet, so you download the files yourself. `3-diagrams/` is the one step that is a folder of pictures, not a Markdown file.
 
 ## Monsoon Air example
 

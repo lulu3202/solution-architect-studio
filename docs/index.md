@@ -16,7 +16,7 @@ Six steps take you through one client engagement, from the first call to the pro
 | **3 Design** | [Choose an architecture](3-design/architecture-choice.md), [draw C4 diagrams](3-design/diagrams.md), [record decisions](3-design/decision-records.md) | `3-architecture.md`, `3-diagrams/`, `3-decisions.md` |
 | **4 Cost** | Estimate model costs with the [AI Cost Advisor](4-cost/cost-advisor.md) | `4-cost.md` |
 | **5 Review** | Check the design, then the code, with the [5-pillar trustworthy agent scorecard](5-review/scorecard.md) | `5-scorecard.md` |
-| **6 Write up** | Compile the solution write-up and the proposal | `6-writeup.md`, `6-proposal.md` |
+| **6 Write up** | Compile the [solution write-up](6-write-up/solution-write-up.md) and the [proposal and SOW](6-write-up/proposal-and-sow.md) | `6-writeup.md`, `6-proposal.md` |
 
 ## Do I need an API key?
 

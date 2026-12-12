@@ -149,6 +149,70 @@
       fileInput.value = "";
     });
 
+    // Three ways to look at the same step: write it, read it, or copy it for Claude.
+    const writePanel = el("div", { class: "sa-panel" }, Array.from(form.childNodes));
+    const readable = el("div", { class: "sa-readable sa-panel", hidden: "" });
+    const mdCode = el("code");
+    const copyStatus = el("span", { class: "sa-saved" });
+    const mdPanel = el("div", { class: "sa-panel", hidden: "" }, [
+      el("div", { class: "sa-toolbar" }, [
+        el("button", {
+          type: "button",
+          class: "md-button",
+          text: "Copy Markdown",
+          onclick: async () => {
+            try {
+              await navigator.clipboard.writeText(mdCode.textContent);
+              copyStatus.textContent = "Copied. Paste it into Claude.";
+            } catch (_) {
+              copyStatus.textContent = "Couldn't copy. Select the text and copy it.";
+            }
+          },
+        }),
+        copyStatus,
+      ]),
+      el("pre", { class: "sa-markdown" }, mdCode),
+    ]);
+    const markdownNow = () => core.toMarkdown(step, sectionsFrom(form));
+    const tabs = [
+      { label: "Write", panel: writePanel },
+      { label: "Readable view", panel: readable },
+      { label: "Markdown for Claude", panel: mdPanel },
+    ];
+    const tabButtons = tabs.map((tab) =>
+      el("button", {
+        type: "button",
+        role: "tab",
+        class: "sa-tab",
+        text: tab.label,
+        onclick: () => show(tab),
+      })
+    );
+    function show(tab) {
+      if (tab.panel === readable) readable.innerHTML = core.renderMarkdown(markdownNow());
+      if (tab.panel === mdPanel) mdCode.textContent = markdownNow();
+      tabs.forEach((t, i) => {
+        t.panel.hidden = t !== tab;
+        tabButtons[i].setAttribute("aria-selected", String(t === tab));
+      });
+    }
+    show(tabs[0]);
+
+    const printPdf = () => {
+      const sheet = el("div", { class: "sa-print sa-readable" });
+      sheet.innerHTML = core.renderMarkdown(markdownNow());
+      document.body.append(sheet);
+      document.documentElement.classList.add("sa-printing");
+      const done = () => {
+        document.documentElement.classList.remove("sa-printing");
+        sheet.remove();
+        window.removeEventListener("afterprint", done);
+      };
+      window.addEventListener("afterprint", done);
+      window.print();
+      setTimeout(done, 1000); // some browsers never send afterprint
+    };
+
     const bar = el("div", { class: "sa-toolbar" }, [
       status,
       el("button", {
@@ -158,9 +222,10 @@
         onclick: () => download(step.file, core.toMarkdown(step, sectionsFrom(form))),
       }),
       el("button", { type: "button", class: "md-button", text: "Load Markdown", onclick: () => fileInput.click() }),
+      el("button", { type: "button", class: "md-button", text: "Download PDF", onclick: printPdf }),
       fileInput,
     ]);
-    form.prepend(bar);
+    form.append(bar, el("div", { class: "sa-tabs", role: "tablist" }, tabButtons), writePanel, readable, mdPanel);
   }
 
   // ---------- saved work and progress ----------

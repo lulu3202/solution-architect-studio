@@ -53,3 +53,53 @@ def test_page_without_front_matter_is_a_problem(tmp_path):
 
 def test_real_docs_pass():
     assert check_docs(DOCS) == []
+
+
+STEP_PAGE = """---
+title: A step
+status: draft
+---
+
+# A step
+
+## Purpose
+
+## When to use it
+
+## How to use it
+
+## What it saves
+
+## Monsoon Air example
+
+## Next step
+"""
+
+
+def test_step_page_with_sections_in_order_passes(tmp_path):
+    folder = tmp_path / "1-discover"
+    folder.mkdir()
+    (folder / "page.md").write_text(STEP_PAGE, encoding="utf-8")
+    assert check_docs(tmp_path) == []
+
+
+def test_step_page_missing_a_section_fails(tmp_path):
+    folder = tmp_path / "3-design"
+    folder.mkdir()
+    (folder / "page.md").write_text(STEP_PAGE.replace("## Next step\n", ""), encoding="utf-8")
+    assert len(check_docs(tmp_path)) == 1
+
+
+def test_step_page_sections_out_of_order_fail(tmp_path):
+    folder = tmp_path / "3-design"
+    folder.mkdir()
+    swapped = STEP_PAGE.replace("## Purpose", "## TMP").replace("## Next step", "## Purpose")
+    (folder / "page.md").write_text(swapped.replace("## TMP", "## Next step"), encoding="utf-8")
+    assert len(check_docs(tmp_path)) == 1
+
+
+def test_pages_outside_step_folders_skip_the_section_rule(tmp_path):
+    (tmp_path / "library").mkdir()
+    page = tmp_path / "library" / "page.md"
+    page.write_text("---\ntitle: X\nstatus: draft\n---\n# X\n", encoding="utf-8")
+    assert check_docs(tmp_path) == []

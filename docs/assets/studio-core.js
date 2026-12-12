@@ -85,8 +85,101 @@
     }
     return {
       title,
-      sections: sections.map((s) => ({ heading: s.heading, text: s.lines.join("\n").trim() })),
+      sections: sections.map((s) => ({ heading: s.heading, text: stripHints(s.lines.join("\n")).trim() })),
     };
+  }
+
+  // Template files carry hints as HTML comments. They are notes for people, not content.
+  function stripHints(text) {
+    return String(text).replace(/<!--[\s\S]*?-->/g, "");
+  }
+
+  // ---------- readable view ----------
+  // A small Markdown-to-HTML renderer for the readable view and the PDF.
+  // It covers what the templates use: headings, paragraphs, lists, tables, bold, italics,
+  // inline code and links. Everything is escaped first, so typed HTML never runs.
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function inline(text) {
+    let out = escapeHtml(text);
+    out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+    return out;
+  }
+
+  function tableRow(line) {
+    return line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((cell) => cell.trim());
+  }
+
+  function renderMarkdown(markdown) {
+    const lines = stripHints(markdown).replace(/\r\n?/g, "\n").split("\n");
+    const html = [];
+    let i = 0;
+    const isBlank = (line) => !line.trim();
+    const isBullet = (line) => /^\s*[-*]\s+/.test(line);
+    const isNumbered = (line) => /^\s*\d+[.)]\s+/.test(line);
+    const isTable = (line) => /^\s*\|.*\|\s*$/.test(line);
+    const isHeading = (line) => /^#{1,6}\s+/.test(line);
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if (isBlank(line)) {
+        i++;
+      } else if (isHeading(line)) {
+        const [, hashes, text] = /^(#{1,6})\s+(.*)$/.exec(line);
+        html.push(`<h${hashes.length}>${inline(text.trim())}</h${hashes.length}>`);
+        i++;
+      } else if (isBullet(line) || isNumbered(line)) {
+        const numbered = isNumbered(line);
+        const tag = numbered ? "ol" : "ul";
+        const items = [];
+        while (i < lines.length && (numbered ? isNumbered(lines[i]) : isBullet(lines[i]))) {
+          items.push(`<li>${inline(lines[i].replace(numbered ? /^\s*\d+[.)]\s+/ : /^\s*[-*]\s+/, ""))}</li>`);
+          i++;
+        }
+        html.push(`<${tag}>${items.join("")}</${tag}>`);
+      } else if (isTable(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+        const head = tableRow(line);
+        i += 2;
+        const body = [];
+        while (i < lines.length && isTable(lines[i])) {
+          body.push(tableRow(lines[i]));
+          i++;
+        }
+        const th = head.map((c) => `<th>${inline(c)}</th>`).join("");
+        const trs = body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("");
+        html.push(`<table><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`);
+      } else {
+        const para = [];
+        while (
+          i < lines.length &&
+          !isBlank(lines[i]) &&
+          !isHeading(lines[i]) &&
+          !isBullet(lines[i]) &&
+          !isNumbered(lines[i]) &&
+          !isTable(lines[i])
+        ) {
+          para.push(lines[i].trim());
+          i++;
+        }
+        html.push(`<p>${para.map(inline).join("<br>")}</p>`);
+      }
+    }
+    return html.join("\n");
   }
 
   function hasContent(record) {
@@ -226,6 +319,9 @@
     stepTitle,
     toMarkdown,
     parseMarkdown,
+    stripHints,
+    escapeHtml,
+    renderMarkdown,
     hasContent,
     stepStatus,
     fileText,

@@ -11,9 +11,9 @@ Six steps take you through one client engagement, from the first call to the pro
 
 | Step | What you do | Saves |
 |---|---|---|
-| **1 Discover** | Work through the discovery checklist | `1-discovery.md` |
+| **1 Discover** | Work through the [discovery checklist](1-discover/discovery-checklist.md) | `1-discovery.md` |
 | **2 Research** | Find recent papers and pick frameworks | `2-papers.md`, `2-frameworks.md` |
-| **3 Design** | Choose an architecture, draw C4 diagrams, record decisions | `3-architecture.md`, `3-diagrams/`, `3-decisions.md` |
+| **3 Design** | [Choose an architecture](3-design/architecture-choice.md), draw C4 diagrams, [record decisions](3-design/decision-records.md) | `3-architecture.md`, `3-diagrams/`, `3-decisions.md` |
 | **4 Cost** | Estimate model costs with the AI Cost Advisor | `4-cost.md` |
 | **5 Review** | Score the design with the 5-pillar trustworthy agent scorecard | `5-scorecard.md` |
 | **6 Write up** | Compile the solution write-up and the proposal | `6-writeup.md`, `6-proposal.md` |

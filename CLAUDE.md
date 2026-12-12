@@ -39,6 +39,13 @@ Every client folder also has `progress.md`, which marks each step `Not started`,
 - `docs/assets/studio-core.js` holds the steps list, the file shape, `progress.md` and the zip writer. Keep the steps list in step with the table above; a test checks it.
 - `docs/assets/studio.js` saves templates in the browser (localStorage key `sa-studio:v1`, one entry per client) and draws the Saved work and progress page.
 - A template is a `<form class="sa-form" data-step="<step id>">` whose fields carry `data-heading="<heading>"`. Each heading becomes a `## <heading>` section in the step's file, in form order, so the browser form and the repo template file always share the same headings.
+- Every form gets three tabs, Write, Readable view and Markdown for Claude, plus Download PDF (the browser's print window). The readable view uses `renderMarkdown` in `studio-core.js`, which escapes everything first.
+
+## Templates and examples
+
+- `templates/<file>` and `examples/monsoon-air/<file>` use exactly the headings of the browser form, in the same order. `tests/test_templates.py` checks this for every form.
+- Hints in a template file go in HTML comments (`<!-- ... -->`). They are dropped when a file is loaded or shown.
+- Diagrams in pages use Mermaid fences (```` ```mermaid ````).
 
 ## Page shape
 

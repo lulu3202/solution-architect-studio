@@ -57,3 +57,14 @@ def test_merge_keeps_one_copy_of_each_paper():
     papers = fetch_arxiv.parse_feed(FEED)
     merged = fetch_arxiv.merge(papers, papers[:1])
     assert [p["id"] for p in merged] == ["2406.12045v1", "2506.07982v1"]
+
+
+def test_main_says_plainly_when_arxiv_cant_be_reached(monkeypatch, capsys):
+    def offline(url):
+        raise fetch_arxiv.urllib.error.URLError("no network")
+
+    monkeypatch.setattr(fetch_arxiv, "fetch", offline)
+    assert fetch_arxiv.main(["rebooking agent"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "Couldn't reach arXiv" in captured.err

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Step 6, Write up: `/sa-writeup` compiles the step files into `6-writeup.md`, and `--proposal` drafts `6-proposal.md` without fees; a Proposal and SOW form and both templates, with Monsoon Air's write-up and proposal.
 - Step 3, Diagrams and pictures: how to draw the C4 diagrams with C4 Lens and save them in `3-diagrams/`, with Monsoon Air's two diagrams.
 - Step 4, AI Cost Advisor: how to run it on your laptop, a `4-cost.md` form and template, and a Monsoon Air example worked out with the Cost Advisor's own cost maths.
 - Step 5, Review: a design plan check before code (`/sa-review`) using the scorecard's 25 decisions, then `/agent-scorecard` on the built agent; a `5-scorecard.md` form, template and Monsoon Air example.

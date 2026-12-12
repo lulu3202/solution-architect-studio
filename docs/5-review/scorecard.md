@@ -87,4 +87,4 @@ Monsoon Air's design plan covers 5 of the 25 decisions, mostly the passenger's A
 
 ## Next step
 
-Step 6, Write up: compile the solution write-up and the proposal. Those pages come in a later update.
+Step 6, Write up: compile the [solution write-up](../6-write-up/solution-write-up.md), then the [proposal and SOW](../6-write-up/proposal-and-sow.md).

@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..", "..");
+const require = createRequire(import.meta.url);
+const core = require(join(root, "docs", "assets", "studio-core.js"));
+
+test("steps match the table in CLAUDE.md, in order", () => {
+  const claude = readFileSync(join(root, "CLAUDE.md"), "utf8");
+  const section = claude.split("## The six steps and their files")[1].split("\n## ")[0];
+  const files = section
+    .split("\n")
+    .filter((line) => line.startsWith("| ") && line.includes("`"))
+    .map((line) => line.split("|")[3].trim().replace(/`/g, ""));
+  assert.deepEqual(
+    files,
+    core.STEPS.map((s) => s.file)
+  );
+});
+
+test("toMarkdown and parseMarkdown round-trip", () => {
+  const step = core.stepById("discovery");
+  const sections = [
+    { heading: "Who is the client?", text: "Monsoon Air, a made-up airline." },
+    { heading: "What do they want?", text: "Rebook passengers on a cancelled flight.\n\nWithin 15 minutes." },
+    { heading: "Open questions", text: "" },
+  ];
+  const md = core.toMarkdown(step, sections);
+  assert.ok(md.startsWith("# 1 · Discovery checklist\n\n## Who is the client?"));
+  const parsed = core.parseMarkdown(md);
+  assert.equal(parsed.title, "1 · Discovery checklist");
+  assert.deepEqual(parsed.sections, sections);
+});
+
+test("stepByFileName finds steps and ignores other files", () => {
+  assert.equal(core.stepByFileName("4-cost.md").id, "cost");
+  assert.equal(core.stepByFileName("monsoon-air/2-papers.md").id, "papers");
+  assert.equal(core.stepByFileName("notes.md"), null);
+  assert.equal(core.stepByFileName("3-diagrams/"), null);
+});
+
+test("status follows content and review", () => {
+  assert.equal(core.stepStatus(undefined), core.STATUS.NOT_STARTED);
+  assert.equal(core.stepStatus({ sections: [{ heading: "A", text: "  " }] }), core.STATUS.NOT_STARTED);
+  assert.equal(core.stepStatus({ sections: [{ heading: "A", text: "x" }] }), core.STATUS.DRAFT);
+  assert.equal(core.stepStatus({ sections: [{ heading: "A", text: "x" }], reviewed: true }), core.STATUS.REVIEWED);
+  assert.equal(core.stepStatus({ raw: "# 4 · AI Cost Advisor\n" }), core.STATUS.DRAFT);
+});
+
+test("progress.md lists every step with its status", () => {
+  const md = core.progressMarkdown("Monsoon Air", {
+    discovery: { sections: [{ heading: "A", text: "x" }], reviewed: true },
+    papers: { sections: [{ heading: "A", text: "x" }] },
+  });
+  assert.ok(md.startsWith("# Progress · Monsoon Air"));
+  assert.match(md, /\| 1 Discover · Discovery checklist \| `1-discovery.md` \| Reviewed by you \|/);
+  assert.match(md, /\| 2 Research · Paper finder \| `2-papers.md` \| Draft \|/);
+  assert.match(md, /\| 6 Write up · Proposal and SOW \| `6-proposal.md` \| Not started \|/);
+  assert.equal(md.split("\n").filter((l) => l.startsWith("| ") && l.includes("`")).length, core.STEPS.length);
+});
+
+test("client folder holds progress.md and only started files, loaded files kept as is", () => {
+  const raw = "# 4 · AI Cost Advisor\n\nCustom output\n";
+  const files = core.clientFolderFiles("Monsoon Air", {
+    discovery: { sections: [{ heading: "A", text: "x" }] },
+    cost: { raw, sections: [] },
+    proposal: { sections: [{ heading: "A", text: "" }] },
+  });
+  assert.deepEqual(
+    files.map((f) => f.name),
+    ["monsoon-air/progress.md", "monsoon-air/1-discovery.md", "monsoon-air/4-cost.md"]
+  );
+  assert.equal(files[2].text, raw);
+});
+
+test("crc32 matches the standard check value", () => {
+  assert.equal(core.crc32(new TextEncoder().encode("123456789")), 0xcbf43926);
+});
+
+test("zip has a header per file and a valid end record", () => {
+  const files = [
+    { name: "a/progress.md", text: "# Progress\n" },
+    { name: "a/1-discovery.md", text: "# 1 · Discovery checklist\n" },
+  ];
+  const bytes = core.zip(files, new Date(2026, 11, 12, 10, 30, 0));
+  const view = new DataView(bytes.buffer);
+  assert.equal(view.getUint32(0, true), 0x04034b50);
+  const end = bytes.length - 22;
+  assert.equal(view.getUint32(end, true), 0x06054b50);
+  assert.equal(view.getUint16(end + 10, true), 2);
+  const text = new TextDecoder().decode(bytes);
+  assert.ok(text.includes("a/1-discovery.md"));
+  assert.ok(text.includes("# 1 · Discovery checklist"));
+});

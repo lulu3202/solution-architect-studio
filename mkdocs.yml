@@ -15,6 +15,15 @@ nav:
   - Start here:
       - Home: index.md
       - Where things run and save: where-things-run.md
+  - My work:
+      - Saved work and progress: my-work/index.md
+
+extra_css:
+  - assets/studio.css
+
+extra_javascript:
+  - assets/studio-core.js
+  - assets/studio.js
 
 markdown_extensions:
   - tables
